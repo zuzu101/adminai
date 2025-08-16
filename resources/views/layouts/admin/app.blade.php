@@ -56,8 +56,8 @@
 
 <body>
     <nav class="navbar navbar-dark sticky-top bg-dark flex-md-nowrap p-0 shadow">
-        <a class="navbar-brand col-md-3 col-lg-2 me-0 px-3" href="#">
-            <i class="fas fa-tachometer-alt"></i> Service Admin
+        <a class="navbar-brand col-md-3 col-lg-2 me-0 px-3" href="{{ route('admin.dashboard') }}">
+            <i class="fas fa-laptop"></i> Service Center Admin
         </a>
         <button class="navbar-toggler position-absolute d-md-none collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sidebarMenu">
             <span class="navbar-toggler-icon"></span>
@@ -79,54 +79,72 @@
             <nav id="sidebarMenu" class="col-md-3 col-lg-2 d-md-block bg-light sidebar collapse">
                 <div class="position-sticky pt-3">
                     <ul class="nav flex-column">
+                        <!-- Dashboard -->
+                        <li class="nav-item">
+                            <a class="nav-link {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}" 
+                               href="{{ route('admin.dashboard') }}">
+                                <i class="fas fa-tachometer-alt"></i> Dashboard
+                            </a>
+                        </li>
+                        
+                        <hr>
+                        <h6 class="sidebar-heading d-flex justify-content-between align-items-center px-3 mt-4 mb-1 text-muted">
+                            <span>Service Center</span>
+                        </h6>
+
+                        <!-- Pelanggan -->
+                        <li class="nav-item">
+                            <a class="nav-link {{ request()->routeIs('admin.cms.pelanggan.*') ? 'active' : '' }}" 
+                               href="{{ route('admin.cms.pelanggan.index') }}">
+                                <i class="fas fa-users"></i> Data Pelanggan
+                            </a>
+                        </li>
+
+                        <!-- Brand Laptop -->
+                        <li class="nav-item">
+                            <a class="nav-link {{ request()->routeIs('admin.cms.brands.*') ? 'active' : '' }}" 
+                               href="{{ route('admin.cms.brands.index') }}">
+                                <i class="fas fa-tags"></i> Brand Laptop
+                            </a>
+                        </li>
+
+                        <!-- Perangkat Service -->
+                        <li class="nav-item">
+                            <a class="nav-link {{ request()->routeIs('admin.cms.devices.*') ? 'active' : '' }}" 
+                               href="{{ route('admin.cms.devices.index') }}">
+                                <i class="fas fa-laptop"></i> Perangkat Service
+                            </a>
+                        </li>
+
+                        <!-- Reports -->
+                        <li class="nav-item">
+                            <a class="nav-link {{ request()->routeIs('admin.reports') ? 'active' : '' }}" 
+                               href="{{ route('admin.reports') }}">
+                                <i class="fas fa-chart-bar"></i> Laporan Service
+                            </a>
+                        </li>
+
+                        <hr>
+                        <h6 class="sidebar-heading d-flex justify-content-between align-items-center px-3 mt-4 mb-1 text-muted">
+                            <span>CMS (Legacy)</span>
+                        </h6>
+
                         <li class="nav-item">
                             <a class="nav-link {{ request()->routeIs('admin.cms.newsrooms.*') ? 'active' : '' }}" 
                                href="{{ route('admin.cms.newsrooms.index') }}">
-                                <i class="fas fa-newspaper"></i> newsrooms
+                                <i class="fas fa-newspaper"></i> Newsrooms
                             </a>
                         </li>
                         <li class="nav-item">
                             <a class="nav-link {{ request()->routeIs('admin.cms.founders.*') ? 'active' : '' }}" 
                                href="{{ route('admin.cms.founders.index') }}">
-                                <i class="fas fa-users"></i> Founders
+                                <i class="fas fa-user-tie"></i> Founders
                             </a>
                         </li>
                         <li class="nav-item">
                             <a class="nav-link {{ request()->routeIs('admin.cms.contacts.*') ? 'active' : '' }}" 
                                href="{{ route('admin.cms.contacts.index') }}">
                                 <i class="fas fa-envelope"></i> Contacts
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link {{ request()->routeIs('admin.cms.pelanggan.*') ? 'active' : '' }}" 
-                               href="{{ route('admin.cms.pelanggan.index') }}">
-                                <i class="fas fa-users"></i> Pelanggan
-                            </a>
-                        </li>
-                        <hr>
-                        <li class="nav-item">
-                            <a class="nav-link {{ request()->routeIs('admin.master_data.talents.*') ? 'active' : '' }}" 
-                               href="{{ route('admin.master_data.talents.index') }}">
-                                <i class="fas fa-star"></i> Talents
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link {{ request()->routeIs('admin.master_data.categories.*') ? 'active' : '' }}" 
-                               href="{{ route('admin.master_data.categories.index') }}">
-                                <i class="fas fa-tags"></i> Categories
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link {{ request()->routeIs('admin.master_data.members.*') ? 'active' : '' }}" 
-                               href="{{ route('admin.master_data.members.index') }}">
-                                <i class="fas fa-users-cog"></i> Members
-                            </a>
-                        </li>
-                        <hr>
-                        <li class="nav-item">
-                            <a class="nav-link {{ request()->routeIs('admin.e-commerce.booking.*') ? 'active' : '' }}" 
-                               href="{{ route('admin.e-commerce.booking.index') }}">
-                                <i class="fas fa-calendar-check"></i> Bookings
                             </a>
                         </li>
                     </ul>

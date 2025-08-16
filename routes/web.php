@@ -14,7 +14,11 @@ use App\Http\Controllers\Auth\Talent\LoginController as TalentLoginController;
 use App\Http\Controllers\Back\Cms\ContactController;
 use App\Http\Controllers\Back\Cms\FounderController;
 use App\Http\Controllers\Back\Cms\NewsroomController;
-use App\Http\Controllers\Back\Cms\pelangganController;
+use App\Http\Controllers\Back\Cms\PelangganController;
+use App\Http\Controllers\Back\Cms\BrandController;
+use App\Http\Controllers\Back\Cms\DeviceController;
+use App\Http\Controllers\Back\Cms\ServiceNoteController;
+use App\Http\Controllers\Back\DashboardController;
 use App\Http\Controllers\Back\Ecommerce\BookingController;
 use App\Http\Controllers\Back\Ecommerce\ScheduleController;
 use App\Http\Controllers\Back\MasterData\ArtCategoryController;
@@ -105,6 +109,12 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.'], function () {
     });
 
     Route::group(['middleware' => ['auth:web']], function () {
+        
+        // Dashboard Route
+        Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
+        
+        // Reports Route
+        Route::get('/reports', [DashboardController::class, 'reports'])->name('reports');
 
         Route::group(['prefix' => 'cms', 'as' => 'cms.'], function () {
             Route::resource('newsrooms', NewsroomController::class)->except('show');
@@ -120,6 +130,28 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.'], function () {
             Route::group(['prefix' => 'contacts', 'as' => 'contacts.'], function () {
                 Route::get('contacts', [ContactController::class, 'index'])->name('index');
                 Route::post('data', [ContactController::class, 'data'])->name('data');
+            });
+
+            Route::resource('pelanggan', PelangganController::class)->except('show');
+            Route::group(['prefix' => 'pelanggan', 'as' => 'pelanggan.'], function () {
+                Route::post('data', [PelangganController::class, 'data'])->name('data');
+            });
+
+            Route::resource('brands', BrandController::class);
+            Route::group(['prefix' => 'brands', 'as' => 'brands.'], function () {
+                Route::post('data', [BrandController::class, 'data'])->name('data');
+            });
+
+            Route::resource('devices', DeviceController::class);
+            Route::group(['prefix' => 'devices', 'as' => 'devices.'], function () {
+                Route::post('data', [DeviceController::class, 'data'])->name('data');
+                Route::post('{device}/status/{status}', [DeviceController::class, 'updateStatus'])->name('update_status');
+                Route::get('{device}/print', [ServiceNoteController::class, 'print'])->name('print');
+            });
+
+            Route::group(['prefix' => 'service-notes', 'as' => 'service-notes.'], function () {
+                Route::post('/', [ServiceNoteController::class, 'store'])->name('store');
+                Route::delete('{serviceNote}', [ServiceNoteController::class, 'destroy'])->name('destroy');
             });
 
             Route::resource('pelanggan', pelangganController::class)->except('show');
